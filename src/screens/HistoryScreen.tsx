@@ -9,7 +9,7 @@ import { format } from "date-fns";
 
 import type { BottomTabScreenProps } from "@/navigation/types";
 import { useAppStore } from "@/state/appStore";
-import type { Problem } from "@/shared/contracts";
+import type { Problem } from "@shared/contracts";
 
 type Props = BottomTabScreenProps<"HistoryTab">;
 

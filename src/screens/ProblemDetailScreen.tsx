@@ -8,7 +8,7 @@ import { format } from "date-fns";
 
 import type { RootStackScreenProps } from "@/navigation/types";
 import { useAppStore } from "@/state/appStore";
-import type { Problem } from "@/shared/contracts";
+import type { Problem } from "@shared/contracts";
 
 type Props = RootStackScreenProps<"ProblemDetail">;
 

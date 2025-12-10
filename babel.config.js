@@ -8,7 +8,7 @@ module.exports = function (api) {
         {
           alias: {
             "@": "./src",
-            "@/shared": "./shared",
+            "@shared": "./shared",
             "better-auth/react": "./node_modules/better-auth/dist/client/react/index.cjs",
             "better-auth/client/plugins":
               "./node_modules/better-auth/dist/client/plugins/index.cjs",

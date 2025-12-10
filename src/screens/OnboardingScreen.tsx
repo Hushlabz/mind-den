@@ -8,7 +8,7 @@ import Animated, { FadeInDown } from "react-native-reanimated";
 
 import type { RootStackScreenProps } from "@/navigation/types";
 import { useAppStore } from "@/state/appStore";
-import { occupations, interestAreas } from "@/shared/contracts";
+import { occupations, interestAreas } from "@shared/contracts";
 
 type Props = RootStackScreenProps<"Onboarding">;
 

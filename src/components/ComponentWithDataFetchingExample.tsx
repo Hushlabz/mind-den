@@ -7,7 +7,7 @@ import { Text, View } from "react-native";
 import { useQuery } from "@tanstack/react-query";
 
 import { api } from "@/lib/api";
-import { type GetSampleResponse } from "@/shared/contracts";
+import { type GetSampleResponse } from "@shared/contracts";
 
 const Test = () => {
   const { data, isLoading, error } = useQuery({

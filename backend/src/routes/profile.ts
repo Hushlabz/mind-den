@@ -7,7 +7,7 @@ import {
   type CreateProfileResponse,
   type GetProfileResponse,
   type UserProfile,
-} from "@/shared/contracts";
+} from "@shared/contracts";
 
 const profileRouter = new Hono<AppType>();
 

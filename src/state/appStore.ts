@@ -13,7 +13,7 @@ import type {
   SubmitAnswerResponse,
   GetHistoryResponse,
   GetStatsResponse,
-} from "@/shared/contracts";
+} from "@shared/contracts";
 
 interface AppState {
   // Auth state

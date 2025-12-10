@@ -9,7 +9,7 @@ import Animated, { FadeInDown, FadeInUp } from "react-native-reanimated";
 import type { BottomTabScreenProps } from "@/navigation/types";
 import { useAppStore } from "@/state/appStore";
 import { useSession } from "@/lib/useSession";
-import type { Difficulty } from "@/shared/contracts";
+import type { Difficulty } from "@shared/contracts";
 
 type Props = BottomTabScreenProps<"HomeTab">;
 

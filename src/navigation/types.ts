@@ -1,7 +1,7 @@
 import type { BottomTabScreenProps as BottomTabScreenPropsBase } from "@react-navigation/bottom-tabs";
 import { CompositeScreenProps, NavigatorScreenParams } from "@react-navigation/native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import type { Difficulty } from "@/shared/contracts";
+import type { Difficulty } from "@shared/contracts";
 
 declare global {
   namespace ReactNavigation {

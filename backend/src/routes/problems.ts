@@ -16,7 +16,7 @@ import {
   type GetStatsResponse,
   type Problem,
   type UserProfile,
-} from "@/shared/contracts";
+} from "@shared/contracts";
 
 const problemsRouter = new Hono<AppType>();
 
