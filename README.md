@@ -19,12 +19,24 @@ An intelligent, personalized problem-solving app that generates unique challenge
 - Quick access to Edit Profile
 
 ### Problem Generation
-- AI-powered problem generation via Claude API (with fallback sample problems)
+- AI-powered problem generation via Claude API (with elite-level interview question prompts)
+- **Mind-bending, psychologically challenging problems** inspired by top tech company interviews (Google, Meta, Amazon, NVIDIA)
 - Problems personalized based on user's selected interests
-- Difficulty-specific challenges:
-  - EASY: Basic concepts, 1-2 step problems (+10 pts)
-  - MEDIUM: Multi-step problems, combined concepts (+25 pts)
-  - HARD: Advanced concepts, complex reasoning (+50 pts)
+- Problem categories include:
+  - Probability Paradoxes (Monty Hall variations, Birthday Problem)
+  - Graph Theory & Network Analysis
+  - Combinatorics & Counting Problems
+  - Logic Puzzles with Constraints
+  - Game Theory & Strategic Reasoning
+  - Statistics & Bayesian Inference
+  - Computational Complexity & Optimization
+  - Trading & Risk Analysis
+  - Blockchain & Distributed Systems
+- Difficulty calibration:
+  - **EASY**: Counter-intuitive but solvable with careful reasoning (Google L3 level) - +10 pts
+  - **MEDIUM**: Multi-step logical chains, requires insight moment (Google L4-L5 level) - +25 pts
+  - **HARD**: Multiple interlocking constraints, expert-level reasoning (Google L6+ level) - +50 pts
+- All problems designed to **twist users psychologically, logically, and statistically** to improve cognitive ability, mental awareness, and problem-solving skills
 
 ### Problem Interface
 - Clear problem statement display
