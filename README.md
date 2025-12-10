@@ -1,6 +1,6 @@
-# ProblemForge - AI-Powered Problem Solving App
+# Mind Den - AI-Powered Problem Solving App
 
-An intelligent, personalized problem-solving app that generates unique challenges based on your interests and skill level.
+An intelligent, personalized problem-solving app that generates mind-bending challenges to sharpen your cognitive abilities. Built for those who want to think like engineers at Google, Meta, Amazon, and NVIDIA.
 
 ## Features
 

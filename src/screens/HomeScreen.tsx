@@ -70,10 +70,10 @@ export default function HomeScreen({ navigation }: Props) {
             <View className="flex-1 items-center justify-center px-6">
               <Animated.View entering={FadeInDown.delay(100)}>
                 <Text className="text-5xl font-bold text-white text-center mb-2">
-                  ProblemForge
+                  Mind Den
                 </Text>
                 <Text className="text-lg text-slate-400 text-center mb-12">
-                  AI-Powered Problem Solving
+                  Sharpen Your Mind
                 </Text>
               </Animated.View>
 
