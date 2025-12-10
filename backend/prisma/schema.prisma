@@ -1,0 +1,138 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id
+  email         String    @unique
+  name          String?
+  emailVerified Boolean   @default(false)
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now()) @updatedAt
+  sessions      Session[]
+  accounts      Account[]
+
+  userProfile   UserProfile?
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([token])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  @@map("verification")
+}
+
+model UserProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Onboarding data
+  occupation      String   // Student, Developer, Trader, etc.
+  learningGoal    String   // What they're learning
+  interests       String   // JSON array of interests
+
+  // Stats
+  totalPoints     Int      @default(0)
+  totalSolved     Int      @default(0)
+  easyCorrect     Int      @default(0)
+  easyTotal       Int      @default(0)
+  mediumCorrect   Int      @default(0)
+  mediumTotal     Int      @default(0)
+  hardCorrect     Int      @default(0)
+  hardTotal       Int      @default(0)
+  currentStreak   Int      @default(0)
+  longestStreak   Int      @default(0)
+  lastActiveDate  DateTime?
+
+  // Level and XP
+  level           String   @default("Beginner")
+
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  problems        Problem[]
+
+  @@map("user_profile")
+}
+
+model Problem {
+  id              String   @id @default(cuid())
+  userProfileId   String
+  userProfile     UserProfile @relation(fields: [userProfileId], references: [id], onDelete: Cascade)
+
+  // Problem data
+  difficulty      String   // EASY, MEDIUM, HARD
+  field           String   // Topic/field of the problem
+  statement       String   // Problem statement
+  correctAnswer   String   // Correct answer
+  explanation     String   // Detailed explanation
+  hints           String   // JSON array of hints
+  formulas        String?  // Related formulas used
+
+  // Attempt data
+  userAnswer      String?
+  isCorrect       Boolean?
+  timeTaken       Int?     // Time taken in seconds
+  pointsAwarded   Int      @default(0)
+  hintsUsed       Int      @default(0)
+
+  // Status
+  status          String   @default("pending") // pending, completed, skipped
+  isFavorite      Boolean  @default(false)
+
+  createdAt       DateTime @default(now())
+  completedAt     DateTime?
+
+  @@map("problem")
+}
